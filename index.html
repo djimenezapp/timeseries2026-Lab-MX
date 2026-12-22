@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series de tiempo de COVID-19 en Oaxaca</title>
+<link rel="icon" href="img/siges_icono.png">
+<link rel="stylesheet" href="css/ol.css">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/pasos.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="pagina-paso">
+<header class="cab">
+  <a class="marca" href="#inicio"><img src="img/siges_icono.png" alt="" width="40" height="40"><span><b>Series de tiempo</b><small>COVID-19 en Oaxaca, 2020–2022</small></span></a>
+  <nav id="nav" aria-label="Módulos"></nav>
+</header>
+
+<section id="portada" class="portada">
+  <div class="p-txt">
+    <h1>Cinco olas en Oaxaca, semana a semana</h1>
+    <p>Casos confirmados por semana de inicio de síntomas. Elige una región para ver su propia curva.</p>
+    <div id="pReg" class="p-reg" role="group" aria-label="Región"></div>
+  </div>
+  <div class="p-gr"><canvas id="pCurva" aria-label="Casos semanales de COVID-19" role="img"></canvas></div>
+  <dl class="p-cif" id="pCif"></dl>
+</section>
+<main id="indice" class="indice"></main>
+
+<section id="banner" class="paso-banner" hidden>
+  <div class="pb-num txt" id="pbNum"></div>
+  <div class="pb-txt"><div class="pb-eti" id="pbEti"></div><h1 id="pbTit"></h1><p id="pbLead"></p></div>
+  <div class="pb-nav"><div><button id="pbAnt" aria-label="Módulo anterior">◀</button><button id="pbSig" aria-label="Módulo siguiente">▶</button></div></div>
+</section>
+<div id="modulo" class="modulo" hidden></div>
+
+<footer class="pie-app">
+  <p><b>Daniel Jiménez Alcantar</b> · Departamento de Computación, Cinvestav. Módulo temporal de SIGES, Sistema de Información Geoespacial en Salud.</p>
+  <p>Fuentes: datos abiertos de COVID-19 de la Dirección General de Epidemiología (casos confirmados, 2020–2022) y Censo de Población y Vivienda 2020 del INEGI. Son datos agregados; no se incluyen registros de pacientes.</p>
+  <p><a href="https://github.com/djimenezapp/timeseries2026-Lab-MX">Código y datos en GitHub</a></p>
+</footer>
+
+<script src="js/chart.umd.js"></script>
+<script src="js/chartjs-boxplot.umd.min.js"></script>
+<script src="js/ol.js"></script>
+<script src="data/base.js"></script>
+<script src="data/municipios.js"></script>
+<script src="data/st.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="js/ayuda.js"></script>
+<script src="js/fichas.js"></script>
+<script src="js/animaciones.js"></script>
+<script src="js/mod_series.js"></script>
+<script src="js/mod_municipios.js"></script>
+<script src="js/mod_granger.js"></script>
+<script src="js/mod_seird_calibrado.js"></script>
+<script src="js/mod_calibracion.js"></script>
+<script src="js/mod_seird_literatura.js"></script>
+<script src="js/mod_espacio_tiempo.js"></script>
+<script src="js/mod_conglomerados.js"></script>
+<script src="js/mod_panorama.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
