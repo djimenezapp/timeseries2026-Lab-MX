@@ -1,0 +1,10 @@
+# Pilot configuration. Fixed BEFORE looking at any pilot result.
+seed_list: [0, 1, 2, 3, 4]
+units: {min_cases_2020: 200}          # selection uses 2020 data only
+weeks: {start: "2020-03-07", dev_end: "2021-12-25"}   # 2022 is the locked confirmatory period
+origins: {calibration_start: "2020-10-03", eval_start: "2021-01-02", eval_end: "2021-11-27"}
+horizons: [1, 2, 4]                   # 7, 14 and 28 days
+rates: {sigma: 0.1923, gamma: 0.1, mu: 0.01, rho: 0.2}
+net: {lookback: 8, hidden: 16, epochs: 300, lr: 0.005, weight_decay: 0.001, refit_every: 4, lambda_smooth: 0.1, lambda_prior: 0.02}
+damping_per_week: 0.8
+bootstrap: {block: 8, reps: 2000}

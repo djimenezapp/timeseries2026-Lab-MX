@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Si usas este código, cítalo así."
+title: "SEIRD-DeepForecast-MX"
+version: 0.1.0
+date-released: 2026-12-22
+authors:
+  - family-names: "Jiménez Alcantar"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0009-0006-5963-6726"

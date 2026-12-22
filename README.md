@@ -26,6 +26,10 @@ Para publicarla en la web: *Settings → Pages → Deploy from a branch → main
 | 8 | Conglomerados semana a semana | I de Moran semanal y epidemias paralelas | `#mas` |
 | 9 | Panorama de modelos | Estudios de pronóstico y modelos por compartimentos | `#mod` |
 
+## Código de pronóstico
+
+La carpeta [`pronostico/`](pronostico/) contiene el código en Python de un modelo SEIRD diferenciable con pérdida de inmunidad, guiado por LSTM, Transformer o boosting, con pruebas, configuración, métricas y figuras del periodo de desarrollo (2021). Tiene su propio README.
+
 ## Datos para reutilizar
 
 En `datos/`, en CSV:

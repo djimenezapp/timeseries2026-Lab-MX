@@ -1,0 +1,19 @@
+# Third development round: loss of immunity. Written before any round-3 result. 2022 stays locked.
+# omega: protection against reinfection with pre-Omicron variants of 78.6 % at 40 weeks (COVID-19 Forecasting Team, Lancet 2023), -ln(0.786)/280 per day.
+# escape: BA.1 dominant in Mexico about three weeks after the first week of December 2021 (Zarate et al., Viruses 2023); pooled protection of
+#   past infection against BA.1 of 45.3 % (Lancet 2023), so 54.7 % of R returns to S at the start of the week ending 2022-01-01. No effect on 2021.
+# mu, gamma: gamma + mu = 0.11 as before; mu = 0.11 x case fatality in 2020 (8.69 %) x rho, instead of 0.01.
+seed_list: [0, 1, 2, 3, 4]
+units: {min_cases_2020: 200}
+weeks: {start: "2020-03-07", dev_end: "2021-12-25"}
+origins: {calibration_start: "2020-10-03", eval_start: "2021-01-02", eval_end: "2021-11-27"}
+horizons: [1, 2, 4]
+rates: {sigma: 0.1923, gamma: 0.108088, mu: 0.001912, rho: 0.2, omega: 0.00086}
+escape: [{week_ending: "2022-01-01", share: 0.547}]
+omega_sensitivity: [0.0, 0.00086, 0.00556, 0.01111]   # none, main, mean of 180 and 90 days
+net: {lookback: 8, hidden: 16, epochs: 300, lr: 0.005, weight_decay: 0.001, refit_every: 4}
+boost: {n_estimators: 150, learning_rate: 0.05, num_leaves: 15, min_child_samples: 30, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8}
+damping_per_week: 0.8
+aci_step: 0.05
+bootstrap: {block: 8, reps: 5000}
+primary: {horizon_weeks: 2, metric: swis, intervals: adaptive, pairs: [["LSTM+SEIRD", "LSTM"], ["Transformer+SEIRD", "Transformer"], ["Boosting+SEIRD", "Boosting"]]}

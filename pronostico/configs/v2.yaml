@@ -1,0 +1,15 @@
+# Second development round. Written after round 1 (2021) and before any round-2 result. 2022 stays locked.
+# Changes motivated by round 1: onset features, no regularisation, adaptive intervals, boosting and Transformer
+# learners with and without the mechanism, a second spatial scale, Prophet as an additional reference.
+seed_list: [0, 1, 2, 3, 4]
+units: {min_cases_2020: 200}
+weeks: {start: "2020-03-07", dev_end: "2021-12-25"}
+origins: {calibration_start: "2020-10-03", eval_start: "2021-01-02", eval_end: "2021-11-27"}
+horizons: [1, 2, 4]
+rates: {sigma: 0.1923, gamma: 0.1, mu: 0.01, rho: 0.2}
+net: {lookback: 8, hidden: 16, epochs: 300, lr: 0.005, weight_decay: 0.001, refit_every: 4}
+boost: {n_estimators: 150, learning_rate: 0.05, num_leaves: 15, min_child_samples: 30, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8}
+damping_per_week: 0.8
+aci_step: 0.05
+bootstrap: {block: 8, reps: 5000}
+primary: {horizon_weeks: 2, metric: swis, intervals: adaptive, pairs: [["LSTM+SEIRD", "LSTM"], ["Transformer+SEIRD", "Transformer"], ["Boosting+SEIRD", "Boosting"]]}
